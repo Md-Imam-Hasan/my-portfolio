@@ -2,108 +2,136 @@ import './App.css'
 
 function App() {
   return (
-    <>
+    <div className="container">
+      {/* Header - Name and Bio */}
       <header className="header">
         <h1>Muhammad Imam Hasan</h1>
-        <p>Full Stack Developer & AWS Certified Solutions Architect</p>
+        <p>
+          I'm a Senior Software Engineer at Brain Station-23 specializing in serverless
+          architecture and AWS cloud solutions. I build scalable, efficient systems using
+          Python, GO, JavaScript, and modern serverless technologies.
+        </p>
+        <div className="certification">
+          <a href="https://www.credly.com/badges/4cde4985-ccce-4b6d-98ba-39ac95b6b87f/public_url" target="_blank" rel="noopener noreferrer">
+            AWS Certified Solutions Architect Associate
+          </a>
+        </div>
       </header>
 
-      <main className="container">
-        <section className="section">
-          <h2>About Me</h2>
-          <p>
-            I'm a full-stack developer with expertise in building scalable web
-            applications and serverless solutions. Proficient in Python,
-            JavaScript, Ruby, Django, React, Ruby on Rails and Vue.js. AWS Certified Solutions
-            Architect with hands-on experience in Lambda, DynamoDB, API Gateway,
-            Cognito, AppSync, IoT Core, and DocumentDB.
-          </p>
-          <a href="/Muhammad Imam Hasan Full Stack Developer.pdf" className="resume-btn" target="_blank">Download Resume</a>
-        </section>
+      {/* Current Focus Section */}
+      <section className="section">
+        <h2>Now</h2>
+        <p>
+          Building production-grade serverless applications with AWS Lambda, DynamoDB,
+          and API Gateway. Writing about design patterns and security best practices.
+        </p>
+      </section>
 
-        <section className="section">
-          <h2>Technical Skills</h2>
-          <div className="skills-grid">
+      {/* Two-column grid: Projects + Blog */}
+      <div className="grid">
+        {/* Building/Projects Column */}
+        <div className="grid-column">
+          <h2>Building</h2>
 
-            <div className="skill-item">
-              <i className="fab fa-python skill-icon"></i>
-              <span>Python</span>
-            </div>
-            <div className="skill-item">
-              <i className="fab fa-js skill-icon"></i>
-              <span>JavaScript</span>
-            </div>
-            <div className="skill-item">
-              <i className="fab fa-react skill-icon"></i>
-              <span>React</span>
-            </div>
-            <div className="skill-item">
-              <i className="fab fa-vuejs skill-icon"></i>
-              <span>Vue.js</span>
-            </div>
-            <div className="skill-item">
-              <i className="fab fa-django skill-icon"></i>
-              <span>Django</span>
-            </div>
-            <div class="skill-item">
-              <i class="fab fa-ruby skill-icon"></i>
-              <span>Ruby</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-dharmachakra skill-icon"></i>
-              <span>Ruby on Rails</span>
-            </div>
-
-
-
-            <div className="skill-item">
-              <i className="fab fa-aws skill-icon"></i>
-              <span>AWS Architecture</span>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-bolt skill-icon"></i>
-              <span>Lambda</span>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-database skill-icon"></i>
-              <span>DynamoDB</span>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-project-diagram skill-icon"></i>
-              <span>AppSync</span>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-shield-alt skill-icon"></i>
-              <span>Cognito</span>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-plug skill-icon"></i>
-              <span>IoT Core</span>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-file-alt skill-icon"></i>
-              <span>DocumentDB</span>
-            </div>
+          <div className="item">
+            <h3>
+              <a href="https://github.com/Md-Imam-Hasan" target="_blank" rel="noopener noreferrer">
+                Payment Service
+              </a>
+            </h3>
+            <p>Serverless payment processing with Stripe integration, Lambda functions, and DynamoDB.</p>
+            <p className="tech-stack">Python, AWS Lambda, DynamoDB, Stripe API</p>
           </div>
-        </section>
 
-        <section className="section">
-          <h2>Connect With Me</h2>
-          <div className="social-links">
-            <a href="https://www.linkedin.com/in/muhammad-imam-hasan/" target="_blank"
-            ><i className="fab fa-linkedin"></i
-            ></a>
-            <a href="https://github.com/Md-Imam-Hasan" target="_blank"
-            ><i className="fab fa-github"></i
-            ></a>
-            <a href="https://x.com/imamhasan114192" target="_blank"
-            ><i className="fa-brands fa-square-x-twitter"></i></a>
-            <a href="https://hikmah.net/@imamhasan0007" target="_blank"
-            >Hikmah</a>
+          <div className="item">
+            <h3>
+              <a href="https://github.com/Md-Imam-Hasan" target="_blank" rel="noopener noreferrer">
+                Serverless Architecture
+              </a>
+            </h3>
+            <p>Event-driven systems using AWS Step Functions, EventBridge, and AppConfig.</p>
+            <p className="tech-stack">AWS, Serverless, Event-Driven Architecture</p>
           </div>
-        </section>
-      </main>
-    </>
+
+          <div className="item">
+            <h3>
+              <a href="https://github.com/Md-Imam-Hasan" target="_blank" rel="noopener noreferrer">
+                IoT Data Pipeline
+              </a>
+            </h3>
+            <p>Real-time IoT data processing with AWS IoT Core and DocumentDB.</p>
+            <p className="tech-stack">AWS IoT Core, DocumentDB, Lambda</p>
+          </div>
+
+          <a href="https://github.com/Md-Imam-Hasan" className="view-all" target="_blank" rel="noopener noreferrer">
+            View all projects on GitHub →
+          </a>
+        </div>
+
+        {/* Writing/Blog Column */}
+        <div className="grid-column">
+          <h2>Writing</h2>
+
+          <div className="item">
+            <h3>
+              <a
+                href="https://www.linkedin.com/pulse/flyweight-pattern-one-idea-two-worlds-frontend-backend-hasan-6nlhc/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Flyweight Pattern — One idea, two worlds
+              </a>
+            </h3>
+            <p>
+              Exploring the Flyweight design pattern in both frontend (React) and backend (FastAPI)
+              contexts, with practical examples of memory optimization.
+            </p>
+          </div>
+
+          <div className="item">
+            <h3>
+              <a
+                href="https://imamhasan0007.medium.com/understanding-timing-attacks-the-hidden-security-threat-in-your-code-a0dbdace1aca"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Understanding Timing Attacks
+              </a>
+            </h3>
+            <p>
+              Deep dive into timing attacks and how subtle timing differences in code
+              execution can lead to security vulnerabilities.
+            </p>
+          </div>
+
+          <a href="https://imamhasan0007.medium.com" className="view-all" target="_blank" rel="noopener noreferrer">
+            All writing →
+          </a>
+        </div>
+      </div>
+
+      {/* Footer - Connect */}
+      <footer className="footer">
+        <h2>Connect</h2>
+        <div className="social-links">
+          <a href="https://github.com/Md-Imam-Hasan" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-imam-hasan/" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a href="https://imamhasan0007.medium.com" target="_blank" rel="noopener noreferrer">
+            Medium
+          </a>
+          <a href="https://hikmah.net/@imamhasan0007" target="_blank" rel="noopener noreferrer">
+            Hikmah
+          </a>
+          <a href="https://x.com/imamhasan114192" target="_blank" rel="noopener noreferrer">
+            Twitter
+          </a>
+        </div>
+      </footer>
+    </div>
   )
 }
 
