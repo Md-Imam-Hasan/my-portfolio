@@ -247,6 +247,7 @@ function App() {
 
   return (
     <>
+      <div className="page-glow" aria-hidden="true" />
       <div className="page-grid" aria-hidden="true" />
 
       <main>
