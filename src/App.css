@@ -1,47 +1,58 @@
-/* ---------- Theme tokens ---------- */
+/* ---------- Theme tokens ----------
+   Palette sampled from the profile photo: espresso shadows, cream shirt,
+   caramel/amber lights (accent) and the steel-blue screens behind (links). */
 
 :root {
-  --bg: #f5f0e4;
-  --surface: #faf7ef;
-  --surface-raised: #ece5d6;
-  --fg: #2b2824;
-  --fg-soft: #4a453e;
-  --fg-muted: #5a544c;
-  --fg-subtle: #686157;
-  --link: #1d4ed8;
-  --live: #2f6f4f;
-  --border: #2b282424;
+  --bg: #f4efe4;
+  --surface: #faf7f0;
+  --surface-raised: #ebe2d1;
+  --fg: #2a241d;
+  --fg-soft: #4b4237;
+  --fg-muted: #5d5346;
+  --fg-subtle: #6e6354;
+  --accent: #9a4c25;
+  --accent-fg: #fbf7ef;
+  --link: #2f6690;
+  --border: #2a241d24;
+  --glow-warm: #be936940;
+  --glow-cool: #5187ae2e;
   --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #1a1815;
-    --surface: #221f1b;
-    --surface-raised: #2c2823;
-    --fg: #ede7dc;
-    --fg-soft: #cdc6ba;
-    --fg-muted: #a39c90;
-    --fg-subtle: #8f887d;
-    --link: #8ab4ff;
-    --live: #6fbf8f;
-    --border: #ede7dc21;
+    --bg: #1c1813;
+    --surface: #241f19;
+    --surface-raised: #2f2921;
+    --fg: #efe9dc;
+    --fg-soft: #d9ceb9;
+    --fg-muted: #ada08a;
+    --fg-subtle: #948672;
+    --accent: #d39a62;
+    --accent-fg: #1c1813;
+    --link: #8bb8dc;
+    --border: #efe9dc21;
+    --glow-warm: #be936940;
+    --glow-cool: #5187ae38;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #1a1815;
-  --surface: #221f1b;
-  --surface-raised: #2c2823;
-  --fg: #ede7dc;
-  --fg-soft: #cdc6ba;
-  --fg-muted: #a39c90;
-  --fg-subtle: #8f887d;
-  --link: #8ab4ff;
-  --live: #6fbf8f;
-  --border: #ede7dc21;
+  --bg: #1c1813;
+  --surface: #241f19;
+  --surface-raised: #2f2921;
+  --fg: #efe9dc;
+  --fg-soft: #d9ceb9;
+  --fg-muted: #ada08a;
+  --fg-subtle: #948672;
+  --accent: #d39a62;
+  --accent-fg: #1c1813;
+  --link: #8bb8dc;
+  --border: #efe9dc21;
+  --glow-warm: #be936940;
+  --glow-cool: #5187ae38;
   color-scheme: dark;
 }
 
@@ -82,8 +93,8 @@ ol {
 }
 
 ::selection {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 :focus-visible {
@@ -134,6 +145,16 @@ section {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.page-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 28rem;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 18rem at 12% 0%, var(--glow-warm), transparent 70%),
+    radial-gradient(36rem 16rem at 92% 4%, var(--glow-cool), transparent 70%);
 }
 
 .page-grid {
@@ -219,8 +240,8 @@ section {
   position: absolute;
   inset: auto -1px -0.22em;
   height: 0.4em;
-  background: currentColor;
-  opacity: 0.4;
+  background: var(--accent);
+  opacity: 0.7;
   pointer-events: none;
   mask: var(--sketch) center / 100% 100% no-repeat;
   transition: opacity 0.15s;
@@ -231,7 +252,7 @@ section {
 }
 
 .link-sketch:hover::after {
-  opacity: 0.8;
+  opacity: 1;
 }
 
 /* ---------- Hero ---------- */
@@ -311,8 +332,8 @@ section {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--live);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 20%, transparent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .strong-link {
@@ -322,7 +343,7 @@ section {
 }
 
 .strong-link:hover {
-  color: var(--fg-muted);
+  color: var(--accent);
 }
 
 /* Photo: stacked above the name on mobile, beside it from tablet up */
@@ -345,7 +366,7 @@ section {
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow:
-    0 0 0 4px var(--surface-raised),
+    0 0 0 4px color-mix(in srgb, var(--accent) 35%, var(--surface-raised)),
     0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
@@ -508,7 +529,7 @@ section {
 }
 
 .work-item summary:hover .chevron {
-  color: var(--fg);
+  color: var(--accent);
 }
 
 .work-item[open] .chevron {
@@ -597,8 +618,8 @@ section {
 
 .badge {
   border-radius: 12px;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-fg);
   padding: 4px 16px;
   font-size: 14px;
   font-weight: 500;
@@ -632,6 +653,7 @@ section {
 
 .card:hover {
   background: var(--surface-raised);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
 .card-head {
@@ -660,7 +682,7 @@ section {
 }
 
 .card:hover .card-arrow {
-  color: var(--fg);
+  color: var(--accent);
   transform: translate(1px, -1px);
 }
 
@@ -755,8 +777,8 @@ section {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface-raised);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 30%, var(--bg));
 }
 
 .timeline h3 {
@@ -776,7 +798,7 @@ section {
 }
 
 .post-link:hover {
-  color: var(--fg-muted);
+  color: var(--accent);
 }
 
 .post-desc {
@@ -876,7 +898,7 @@ section {
 
 .dock-item:hover {
   background: var(--surface-raised);
-  color: var(--fg);
+  color: var(--accent);
   transform: translateY(-2px);
 }
 
