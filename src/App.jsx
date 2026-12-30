@@ -275,15 +275,10 @@ function App() {
 
         <section id="hero" className="hero">
           <div className="hero-text">
-            <Fade as="p" className="eyebrow">
-              <span>Muhammad Imam Hasan</span>
-              <span aria-hidden="true">·</span>
-              <span>Senior Software Engineer</span>
-            </Fade>
-            <Fade as="h1" delay={0.03} className="hero-title">I build serverless systems that scale quietly.</Fade>
-            <Fade as="p" delay={0.06} className="hero-lede">
-              Payments, bookings and event streams, turned into AWS architectures that are idempotent,
-              observable and lean to run. Currently at Brain Station 23.
+            <Fade as="h1" className="hero-title">Hi, I'm Imam</Fade>
+            <Fade as="p" delay={0.05} className="hero-lede">
+              Senior Software Engineer at Brain Station 23. I build serverless systems on AWS,
+              payment and booking workflows, and the platforms that keep them reliable.
             </Fade>
             <Fade as="ul" delay={0.1} className="certs" aria-label="Certifications">
               <li className="status">

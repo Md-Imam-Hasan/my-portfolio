@@ -235,7 +235,6 @@ section {
 
 /* ---------- Typography ---------- */
 
-.eyebrow,
 .section-index {
   font-family: var(--mono);
   font-size: 12px;
@@ -351,34 +350,23 @@ section {
 
 .hero-title {
   font-size: 30px;
-  line-height: 1.12;
-  font-weight: 650;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.05em;
 }
 
 @media (min-width: 640px) {
   .hero-title {
     font-size: 36px;
+    line-height: 40px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-title {
-    font-size: 42px;
-    line-height: 1.08;
+    font-size: 48px;
+    line-height: 1;
   }
-}
-
-.eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 8px;
-  margin-bottom: 2px;
-}
-
-.eyebrow span {
-  white-space: nowrap;
 }
 
 .hero-lede {
