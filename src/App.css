@@ -210,6 +210,23 @@ section {
   mask-composite: intersect;
 }
 
+/* Bangladesh in the accent color: public/map-bd.svg uses the same projection
+   and viewBox as map-land.svg (soft fill + solid outline via mask alpha),
+   so it takes the same mask size and position. */
+.page-country {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--bg-h);
+  pointer-events: none;
+  background: var(--accent);
+  -webkit-mask: url('/map-bd.svg') no-repeat;
+  mask: url('/map-bd.svg') no-repeat;
+  -webkit-mask-size: var(--land-w) var(--land-h);
+  mask-size: var(--land-w) var(--land-h);
+  -webkit-mask-position: calc(50% - var(--land-w) * 0.0037) var(--land-top);
+  mask-position: calc(50% - var(--land-w) * 0.0037) var(--land-top);
+}
+
 /* keeps the hero clear of the pin */
 .map-band {
   height: calc(var(--pin-y) - 40px);
@@ -550,7 +567,7 @@ section {
 
 .map-label {
   position: absolute;
-  left: 14px;
+  left: 34px; /* clears the eastern edge of the highlighted country */
   top: 0;
   transform: translateY(-50%);
   display: flex;
@@ -582,12 +599,12 @@ section {
   /* not enough room beside the pin: sit the label under it */
   .map-label {
     left: 0;
-    top: 16px;
+    top: 28px; /* below the country's southern coast */
     transform: translateX(-50%);
   }
 
   .map-band {
-    height: calc(var(--pin-y) - 4px);
+    height: calc(var(--pin-y) + 8px);
   }
 }
 

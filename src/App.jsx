@@ -267,6 +267,7 @@ function App() {
       <div className="page-glow" aria-hidden="true" />
       <div className="page-grid" aria-hidden="true" />
       <div className="page-land" aria-hidden="true" />
+      <div className="page-country" aria-hidden="true" />
       <LocationPin />
 
       <main>
