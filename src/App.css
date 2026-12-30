@@ -113,6 +113,23 @@ strong {
 
 #root {
   position: relative;
+  overflow-x: clip; /* the background layers and pin label never cause sideways scroll */
+  /* Land drawn into the background grid: public/map-land.svg is a Mercator
+     map (lng 34–146°, lat -6–44°, aspect 1000:492). Dhaka sits at
+     (50.37%, 44.59%) of it and is placed at the page's horizontal center. */
+  --land-h: 340px;
+  --land-w: calc(var(--land-h) * 1000 / 492);
+  --land-top: -30px;
+  --pin-y: calc(var(--land-top) + var(--land-h) * 0.4459);
+  --bg-h: 30rem;
+}
+
+@media (min-width: 768px) {
+  #root {
+    --land-h: 560px;
+    --land-top: -60px;
+    --bg-h: 40rem;
+  }
 }
 
 main {
@@ -158,17 +175,45 @@ section {
     radial-gradient(36rem 16rem at 92% 4%, var(--glow-cool), transparent 70%);
 }
 
-.page-grid {
+.page-grid,
+.page-land {
   position: absolute;
   inset: 0 0 auto;
-  height: 22rem;
+  height: var(--bg-h);
   pointer-events: none;
+  background-size: 28px 28px;
+  background-position: center top;
+}
+
+.page-grid {
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: center top;
   mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Same grid, inked and tinted where there is land, fading out from Dhaka */
+.page-land {
+  background-color: color-mix(in srgb, var(--accent) 9%, transparent);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--fg-subtle) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg-subtle) 55%, transparent) 1px, transparent 1px);
+  -webkit-mask-image: url('/map-land.svg'), radial-gradient(ellipse 58% 48% at 50% var(--pin-y), #000 30%, transparent 85%);
+  mask-image: url('/map-land.svg'), radial-gradient(ellipse 58% 48% at 50% var(--pin-y), #000 30%, transparent 85%);
+  -webkit-mask-size: var(--land-w) var(--land-h), 100% 100%;
+  mask-size: var(--land-w) var(--land-h), 100% 100%;
+  -webkit-mask-position: calc(50% - var(--land-w) * 0.0037) var(--land-top), 0 0;
+  mask-position: calc(50% - var(--land-w) * 0.0037) var(--land-top), 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* keeps the hero clear of the pin */
+.map-band {
+  height: calc(var(--pin-y) - 40px);
+  margin-bottom: -16px;
 }
 
 /* ---------- Typography ---------- */
@@ -454,62 +499,13 @@ section {
   }
 }
 
-/* ---------- Location map ---------- */
-
-.map {
-  /* wider than the text column on large screens, never wider than the viewport */
-  --map-w: min(calc(100vw - 48px), 56rem);
-  position: relative;
-  width: var(--map-w);
-  margin-left: calc((100% - var(--map-w)) / 2);
-  aspect-ratio: 115 / 47; /* matches public/map-dots.svg so the pin lines up */
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background:
-    radial-gradient(60% 90% at 50% 42%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
-    var(--surface);
-}
-
-.map-dots {
-  position: absolute;
-  inset: 0;
-  background: var(--fg-subtle);
-  opacity: 0.55;
-  mask: url('/map-dots.svg') center / 100% 100% no-repeat;
-  -webkit-mask: url('/map-dots.svg') center / 100% 100% no-repeat;
-}
-
-/* fade the map into the card edges */
-.map-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 75% 80% at 50% 45%, transparent 45%, var(--surface) 100%);
-  pointer-events: none;
-}
-
-.map-corner {
-  position: absolute;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.02em;
-  color: var(--fg-subtle);
-}
-
-.map-corner-tl {
-  top: 12px;
-  left: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.map-corner-br {
-  right: 14px;
-  bottom: 10px;
-}
+/* ---------- Location pin ---------- */
 
 .map-pin {
   position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: var(--pin-y);
   width: 0;
   height: 0;
 }
@@ -527,7 +523,7 @@ section {
 
 .map-pin-dot {
   background: var(--accent);
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 .map-pin-pulse {
@@ -583,25 +579,15 @@ section {
 }
 
 @media (max-width: 480px) {
-  .map {
-    aspect-ratio: 115 / 60;
-  }
-
-  .map-dots {
-    /* keep the dots' proportions on the taller mobile card: crop the sides */
-    mask-size: auto 100%;
-    -webkit-mask-size: auto 100%;
-  }
-
-  .map-corner-br {
-    display: none;
-  }
-
   /* not enough room beside the pin: sit the label under it */
   .map-label {
     left: 0;
     top: 16px;
     transform: translateX(-50%);
+  }
+
+  .map-band {
+    height: calc(var(--pin-y) - 4px);
   }
 }
 
