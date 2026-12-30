@@ -166,7 +166,7 @@ function Photo() {
   return (
     <span className="photo">
       {PHOTO_URL ? (
-        <img src={PHOTO_URL} alt="Muhammad Imam Hasan" width="160" height="160" />
+        <img src={PHOTO_URL} alt="Muhammad Imam Hasan" width="184" height="184" />
       ) : (
         <svg viewBox="0 0 96 96" role="img" aria-label="Placeholder profile picture">
           <circle cx="48" cy="38" r="17" />

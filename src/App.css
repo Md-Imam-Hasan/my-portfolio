@@ -443,8 +443,8 @@ section {
 
 .photo {
   display: block;
-  width: 112px;
-  height: 112px;
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -504,15 +504,15 @@ section {
   }
 
   .photo {
-    width: 144px;
-    height: 144px;
+    width: 168px;
+    height: 168px;
   }
 }
 
 @media (min-width: 1024px) {
   .photo {
-    width: 160px;
-    height: 160px;
+    width: 184px;
+    height: 184px;
   }
 }
 
