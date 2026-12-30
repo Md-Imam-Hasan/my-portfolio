@@ -53,22 +53,33 @@ const EDUCATION = [
   { school: 'Government Science College', degree: 'Higher Secondary Certificate, Science', period: '2012 - 2014' },
 ]
 
+// Results from my own work, shown as a strip under About.
+const IMPACT = [
+  { value: '9×', label: 'fewer Lambda invocations after scoping EventBridge rules' },
+  { value: '5×', label: 'faster data fetching from a stream-driven DynamoDB schema' },
+  { value: '60k+', label: 'hours of festival video streamed on a platform I built' },
+  { value: '0', label: 'stale ticket reservations left after a Saga-based rollback' },
+]
+
 const PROJECTS = [
   {
     name: 'Payment Service',
-    meta: 'Python · AWS Lambda · DynamoDB',
+    meta: 'Python · Stripe',
+    flow: ['API Gateway', 'Lambda', 'Step Functions', 'DynamoDB'],
     description: 'Serverless payment processing with Stripe integration, Lambda functions and DynamoDB, built around idempotent, failure-safe payment states.',
     url: LINKS.github,
   },
   {
     name: 'Serverless Architecture',
-    meta: 'AWS · Event-Driven',
+    meta: 'Event-driven',
+    flow: ['EventBridge', 'Step Functions', 'Lambda', 'AppConfig'],
     description: 'Event-driven systems using AWS Step Functions, EventBridge and AppConfig, routing events only to the functions that need them.',
     url: LINKS.github,
   },
   {
     name: 'IoT Data Pipeline',
-    meta: 'AWS IoT Core · DocumentDB',
+    meta: 'Real-time',
+    flow: ['IoT Core', 'Lambda', 'DocumentDB'],
     description: 'Real-time IoT data processing with AWS IoT Core, Lambda and DocumentDB behind a device management portal.',
     url: LINKS.github,
   },
@@ -122,11 +133,10 @@ function Icon({ name, size = 16 }) {
 /* ---------- Theme ---------- */
 
 function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    const saved = document.documentElement.dataset.theme
-    if (saved) return saved
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
+  // Dark by default; index.html applies a saved choice before first paint.
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+  )
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
@@ -155,36 +165,44 @@ function Photo() {
   return (
     <span className="photo">
       {PHOTO_URL ? (
-        <img src={PHOTO_URL} alt="Muhammad Imam Hasan" width="160" height="160" />
+        <img src={PHOTO_URL} alt="Muhammad Imam Hasan" width="184" height="184" />
       ) : (
         <svg viewBox="0 0 96 96" role="img" aria-label="Placeholder profile picture">
           <circle cx="48" cy="38" r="17" />
           <path d="M14 96c2-21 16-33 34-33s32 12 34 33z" />
         </svg>
       )}
+      <span className="lambda-badge" title="Serverless at heart" aria-hidden="true">λ</span>
     </span>
   )
 }
 
-/* Hand-drawn "that's me" note: beside the photo on mobile, below it from tablet up. */
-function PhotoNote() {
+/* Live local time in Dhaka, shown under the photo. */
+const dhakaTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' })
+
+function LocalTime() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30000)
+    return () => clearInterval(id)
+  }, [])
+  return <time dateTime={now.toISOString()}>{dhakaTime.format(now)}</time>
+}
+
+/*
+ * Location pin for the land drawn into the background grid (see .page-land).
+ * Dhaka is placed at the horizontal center of the page.
+ */
+function LocationPin() {
   return (
-    <>
-      <span className="photo-note photo-note-side" aria-hidden="true">
-        <svg viewBox="0 0 52 30" width="52" height="30">
-          <path d="M49 10 C 37 3, 21 5, 6 19" />
-          <path d="M15 21 L6 19 L9 10" />
-        </svg>
-        that's me
-      </span>
-      <span className="photo-note photo-note-below" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="40" height="40">
-          <path d="M37 31 C 22 35, 9 26, 12 6" />
-          <path d="M5 14 L12 6 L20 13" />
-        </svg>
-        that's me
-      </span>
-    </>
+    <figure className="map-pin" aria-label="Based in Dhaka, Bangladesh">
+      <span className="map-pin-pulse" aria-hidden="true" />
+      <span className="map-pin-dot" aria-hidden="true" />
+      <figcaption className="map-label">
+        <strong>Dhaka, Bangladesh</strong>
+        <LocalTime />
+      </figcaption>
+    </figure>
   )
 }
 
@@ -192,17 +210,15 @@ function Monogram({ text }) {
   return <span className="logo" aria-hidden="true">{text.charAt(0)}</span>
 }
 
-function SectionIntro({ badge, title, children }) {
+function SectionHeading({ index, title, children, delay = 0 }) {
   return (
-    <div className="section-intro">
-      <div className="badge-row">
-        <span className="rule rule-left" />
-        <span className="badge">{badge}</span>
-        <span className="rule rule-right" />
-      </div>
-      <h2 className="display">{title}</h2>
-      <p className="muted">{children}</p>
-    </div>
+    <Fade delay={delay} className="section-head">
+      <h2 className="section-title">
+        <span className="section-index">{index}</span>
+        {title}
+      </h2>
+      {children && <p className="section-sub">{children}</p>}
+    </Fade>
   )
 }
 
@@ -249,8 +265,13 @@ function App() {
     <>
       <div className="page-glow" aria-hidden="true" />
       <div className="page-grid" aria-hidden="true" />
+      <div className="page-land" aria-hidden="true" />
+      <div className="page-country" aria-hidden="true" />
+      <LocationPin />
 
       <main>
+        <div className="map-band" aria-hidden="true" />
+
         <section id="hero" className="hero">
           <div className="hero-text">
             <Fade as="h1" className="hero-title">Hi, I'm Imam</Fade>
@@ -278,41 +299,49 @@ function App() {
           <Fade className="hero-photo">
             <div className="photo-wrap">
               <Photo />
-              <PhotoNote />
             </div>
           </Fade>
         </section>
 
         <section id="about" className="stack-4">
-          <Fade as="h2" delay={0.15} className="h2">About</Fade>
+          <SectionHeading index="01" title="About" delay={0.15} />
           <Fade delay={0.2} className="prose">
             <p>
-              I'm a <a href={LINKS.linkedin} className="link-sketch" {...ext}>full-stack developer</a> with
+              I'm a <a href={LINKS.linkedin} className="link-mark" {...ext}>full-stack developer</a> with
               5+ years of experience, focused on using AWS serverless technology to build
               fast web experiences, scale systems efficiently and deliver highly reliable applications.
             </p>
             <p>
-              At <a href="https://brainstation-23.com" className="link-sketch" {...ext}>Brain Station 23</a> I
+              At <a href="https://brainstation-23.com" className="link-mark" {...ext}>Brain Station 23</a> I
               design payment and booking systems with Lambda, Step Functions, EventBridge and DynamoDB,
               architect identity with Keycloak, and support presales with solution design and estimates.
             </p>
             <p>
-              Outside of client work I <a href={LINKS.medium} className="link-sketch" {...ext}>write</a> about
-              design patterns and security, and mentor junior developers.
+              Outside of client work I <a href={LINKS.medium} className="link-mark" {...ext}>write</a> about
+              design patterns and security, and mentor junior developers. I studied Mathematics,
+              which is still how I like to reason about systems: invariants first.
             </p>
+          </Fade>
+          <Fade as="ul" delay={0.25} className="impact" aria-label="Impact in numbers">
+            {IMPACT.map((item) => (
+              <li key={item.label}>
+                <span className="impact-value">{item.value}</span>
+                <span className="impact-label">{item.label}</span>
+              </li>
+            ))}
           </Fade>
         </section>
 
         <section id="work" className="stack-6">
-          <Fade as="h2" delay={0.25} className="h2">Work Experience</Fade>
-          <Fade delay={0.3} className="stack-4">
+          <SectionHeading index="02" title="Experience" delay={0.3} />
+          <Fade delay={0.35} className="stack-4">
             {WORK.map((job, i) => <WorkItem key={job.company} job={job} defaultOpen={i === 0} />)}
           </Fade>
         </section>
 
         <section id="education" className="stack-6">
-          <Fade as="h2" delay={0.35} className="h2">Education</Fade>
-          <Fade delay={0.4} className="stack-4">
+          <SectionHeading index="03" title="Education" />
+          <div className="stack-4">
             {EDUCATION.map((e) => (
               <div key={e.school} className="row">
                 <Monogram text={e.school} />
@@ -323,13 +352,13 @@ function App() {
                 <span className="row-date">{e.period}</span>
               </div>
             ))}
-          </Fade>
+          </div>
         </section>
 
-        <section id="projects">
-          <SectionIntro badge="Projects" title="Things I've built">
+        <section id="projects" className="stack-6">
+          <SectionHeading index="04" title="Projects">
             Serverless systems and experiments, mostly around payments, events and data.
-          </SectionIntro>
+          </SectionHeading>
           <div className="cards">
             {PROJECTS.map((p) => (
               <article key={p.name} className="card">
@@ -337,9 +366,12 @@ function App() {
                   <h3><a href={p.url} className="card-link" {...ext}>{p.name}</a></h3>
                   <span className="card-arrow"><Icon name="arrowUpRight" size={14} /></span>
                 </div>
-                <p className="fine">{p.meta}</p>
                 <p className="card-desc">{p.description}</p>
-                <div className="pills">
+                <ol className="flow" aria-label="Architecture">
+                  {p.flow.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+                <div className="card-foot">
+                  <span className="fine">{p.meta}</span>
                   <a href={p.url} className="pill" {...ext}><Icon name="github" size={12} />Source</a>
                 </div>
               </article>
@@ -350,10 +382,10 @@ function App() {
           </a>
         </section>
 
-        <section id="writing">
-          <SectionIntro badge="Writing" title="Notes from building">
+        <section id="writing" className="stack-6">
+          <SectionHeading index="05" title="Writing">
             Design patterns, security and what I learn shipping serverless systems.
-          </SectionIntro>
+          </SectionHeading>
           <ol className="timeline">
             {WRITING.map((w) => (
               <li key={w.title}>
@@ -373,17 +405,27 @@ function App() {
           </a>
         </section>
 
-        <section id="contact" className="contact">
-          <span className="badge contact-badge">Contact</span>
-          <div className="contact-grid" aria-hidden="true" />
-          <h2 className="display">Get in Touch</h2>
-          <p className="muted">
-            Want to talk about serverless, AWS or system design? Message me
-            on <a href={LINKS.linkedin} className="link" {...ext}>LinkedIn</a> or{' '}
-            <a href={LINKS.x} className="link" {...ext}>X</a>, or find me
-            on <a href={LINKS.hikmah} className="link" {...ext}>Hikmah</a>.
-          </p>
+        <section id="contact" className="stack-6">
+          <SectionHeading index="06" title="Contact" />
+          <div className="signoff">
+            <p className="signoff-title">Have a system that needs to scale, or a design to argue about?</p>
+            <p className="muted">
+              I'm always happy to talk serverless, AWS, system design or mentoring.
+              The fastest way to reach me is a message.
+            </p>
+            <div className="signoff-links">
+              <a href={LINKS.linkedin} className="pill pill-lg pill-accent" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a>
+              <a href={LINKS.x} className="pill pill-lg" {...ext}><Icon name="x" size={14} />X</a>
+              <a href={LINKS.hikmah} className="pill pill-lg" {...ext}><Icon name="arrowUpRight" size={14} />Hikmah</a>
+              <a href={LINKS.resume} className="pill pill-lg" {...ext}><Icon name="file" size={14} />Résumé</a>
+            </div>
+          </div>
         </section>
+
+        <footer className="site-footer">
+          <span>© {new Date().getFullYear()} Muhammad Imam Hasan</span>
+          <span>Designed and built in Dhaka with React and Vite</span>
+        </footer>
       </main>
 
       <nav className="dock-wrap" aria-label="Site">
