@@ -133,11 +133,10 @@ function Icon({ name, size = 16 }) {
 /* ---------- Theme ---------- */
 
 function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    const saved = document.documentElement.dataset.theme
-    if (saved) return saved
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
+  // Dark by default; index.html applies a saved choice before first paint.
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+  )
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
