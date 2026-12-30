@@ -190,12 +190,30 @@ function LocalTime() {
   return <time dateTime={now.toISOString()}>{dhakaTime.format(now)}</time>
 }
 
-function PhotoCaption() {
+/*
+ * Location map: public/map-dots.svg is a 115×47 dotted map of South and
+ * Southeast Asia (lat 6–36°, lng 50–131°) generated once with the
+ * dotted-map package. The banner keeps that aspect ratio, so the pin can be
+ * placed with percentages: Dhaka is the grid point at (57, 19.92).
+ */
+const MAP_PIN = { left: `${(57 / 115) * 100}%`, top: `${(19.92 / 47) * 100}%` }
+
+function LocationMap() {
   return (
-    <span className="photo-caption">
-      <span className="pin" aria-hidden="true" />
-      Dhaka, BD · <LocalTime />
-    </span>
+    <figure className="map" aria-label="Map of South Asia with a pin on Dhaka, Bangladesh">
+      <div className="map-dots" aria-hidden="true" />
+      <div className="map-vignette" aria-hidden="true" />
+      <span className="map-corner map-corner-tl">Based in</span>
+      <span className="map-corner map-corner-br">23.81° N · 90.41° E · GMT+6</span>
+      <div className="map-pin" style={MAP_PIN}>
+        <span className="map-pin-pulse" aria-hidden="true" />
+        <span className="map-pin-dot" aria-hidden="true" />
+        <figcaption className="map-label">
+          <strong>Dhaka, Bangladesh</strong>
+          <LocalTime />
+        </figcaption>
+      </div>
+    </figure>
   )
 }
 
@@ -260,6 +278,10 @@ function App() {
       <div className="page-grid" aria-hidden="true" />
 
       <main>
+        <Fade>
+          <LocationMap />
+        </Fade>
+
         <section id="hero" className="hero">
           <div className="hero-text">
             <Fade as="p" className="eyebrow">
@@ -292,7 +314,6 @@ function App() {
           <Fade className="hero-photo">
             <div className="photo-wrap">
               <Photo />
-              <PhotoCaption />
             </div>
           </Fade>
         </section>
