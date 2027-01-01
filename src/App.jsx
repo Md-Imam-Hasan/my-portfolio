@@ -80,9 +80,16 @@ const EDUCATION = [
 // Results from my own work, shown as a strip under About.
 const IMPACT = [
   { value: '9×', label: 'fewer Lambda invocations after scoping EventBridge rules' },
-  { value: '5×', label: 'faster data fetching from a stream-driven DynamoDB schema' },
   { value: '20×', label: 'lower API latency from query optimization' },
   { value: '60k+', label: 'hours of festival video streamed on a platform I built' },
+  { value: '1,000+', label: 'competitive programming problems solved across 6+ judges' },
+]
+
+// Competitive programming profiles (best ratings, not current ones).
+const CP_PROFILES = [
+  { platform: 'Codeforces', handle: 'JEXPER', solved: '720', best: 'Max rating 1393 · Pupil', url: 'https://codeforces.com/profile/JEXPER' },
+  { platform: 'LeetCode', handle: 'Jexper', solved: '199', best: 'Contest 1,537 · top 35.7%', detail: '64 easy · 117 medium · 18 hard', url: 'https://leetcode.com/u/Jexper/' },
+  { platform: 'CodeChef', handle: 'jexper', solved: '78', best: 'Rating 1668 · 3★', url: 'https://www.codechef.com/users/jexper' },
 ]
 
 const PROJECTS = [
@@ -476,6 +483,32 @@ function App() {
           <SectionHeading index={sectionIndex('activities')} title="Extracurricular Activities" />
           <div className="stack-4">
             {ACTIVITIES.map((item) => <WorkItem key={item.company} job={item} defaultOpen />)}
+          </div>
+          <div className="cp">
+            <div className="cp-head">
+              <h3>Problem Solving</h3>
+              <p className="section-sub">1,000+ problems solved across Codeforces, LeetCode, CodeChef, LightOJ, AtCoder and more.</p>
+            </div>
+            <ul className="cp-grid">
+              {CP_PROFILES.map((p) => (
+                <li key={p.platform} className="cp-card">
+                  <div className="cp-card-head">
+                    <a href={p.url} className="card-link cp-platform" {...ext}>{p.platform}</a>
+                    <span className="card-arrow"><Icon name="arrowUpRight" size={14} /></span>
+                  </div>
+                  <p className="cp-solved"><span>{p.solved}</span> solved</p>
+                  <p className="cp-best">{p.best}</p>
+                  {p.detail && <p className="fine">{p.detail}</p>}
+                  <p className="fine cp-handle">@{p.handle}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="cp-more fine">
+              Solutions on GitHub:{' '}
+              <a href="https://github.com/Md-Imam-Hasan/codeforces" className="link" {...ext}>Codeforces</a>,{' '}
+              <a href="https://github.com/Md-Imam-Hasan/leetcode-problem-solving" className="link" {...ext}>LeetCode</a>,{' '}
+              <a href="https://github.com/Md-Imam-Hasan/CSES-problems" className="link" {...ext}>CSES</a>
+            </p>
           </div>
         </section>
 
