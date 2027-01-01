@@ -1,12 +1,33 @@
-# React + Vite
+# muhammad-imam-hasan.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal site: experience, projects, writing and competitive programming on one page.
+Live at **[muhammad-imam-hasan.com](https://muhammad-imam-hasan.com)**.
 
-Currently, two official plugins are available:
+![The portfolio home page in dark mode](docs/screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- **React 19** and **Vite**, no UI or router libraries: one page in [`src/App.jsx`](src/App.jsx), styles in [`src/App.css`](src/App.css).
+- Dark theme by default with a light toggle; the saved choice is applied in [`index.html`](index.html) before first paint, so there is no flash.
+- Content (experience, projects, writing, problem-solving profiles) lives in plain arrays at the top of `App.jsx`, so updating the site means editing data, not markup.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How it deploys
+
+```mermaid
+flowchart LR
+    push["Push to main"] --> build["GitHub Actions<br/>npm install · vite build"]
+    build --> s3[("S3 bucket<br/>dist/")]
+    s3 --> cf["CloudFront<br/>invalidate /*"]
+    cf --> site["muhammad-imam-hasan.com"]
+```
+
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): it builds the site, syncs `dist/` to S3 with `--delete`, and invalidates the CloudFront cache. Bucket, distribution and AWS credentials come from repository secrets.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run lint
+```
