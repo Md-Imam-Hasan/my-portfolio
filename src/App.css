@@ -1175,52 +1175,45 @@ section {
     0 0 24px -8px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
-/* Page links use the site accent; social links use their own brand colors
-   (LinkedIn blue; GitHub and X are monochrome brands, so white on dark and
-   black on light); the theme switch is a warm sun in dark mode and an indigo
-   moon in light mode. --tone colors the icon, tint and border; --tone-fg is
-   the icon color when hover fills the button. */
+/* Every circle uses the site accent; only the icon takes a color of its own:
+   LinkedIn blue, GitHub and X in their monochrome identity (white on dark,
+   black on light), green for Projects, and a sun/moon color for the theme
+   switch. */
 .dock-item {
   --tone: var(--accent);
-  --tone-fg: var(--accent-fg);
   display: flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
-  background: color-mix(in srgb, var(--tone) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
   color: var(--tone);
   cursor: pointer;
   font: inherit;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .dock-item.is-projects {
-  --tone: #4fbf8f; /* green, distinct from the accent and LinkedIn blue */
-  --tone-fg: #10241a;
-}
-
-:root[data-theme='light'] .dock-item.is-projects {
-  --tone: #1f7a55;
-  --tone-fg: #ffffff;
+  --tone: #4fbf8f;
 }
 
 .dock-item.is-linkedin {
   --tone: #3d95e6; /* LinkedIn blue #0a66c2, lifted to read on the dark background */
-  --tone-fg: #ffffff;
 }
 
 .dock-item.is-github,
 .dock-item.is-x {
   --tone: #f0f0ee;
-  --tone-fg: #111111;
 }
 
 .dock-item.is-theme {
   --tone: #f5b82e; /* sun */
-  --tone-fg: #1c1813;
+}
+
+:root[data-theme='light'] .dock-item.is-projects {
+  --tone: #1f7a55;
 }
 
 :root[data-theme='light'] .dock-item.is-linkedin {
@@ -1230,19 +1223,16 @@ section {
 :root[data-theme='light'] .dock-item.is-github,
 :root[data-theme='light'] .dock-item.is-x {
   --tone: #111111;
-  --tone-fg: #ffffff;
 }
 
 :root[data-theme='light'] .dock-item.is-theme {
   --tone: #5b5bd6; /* moon */
-  --tone-fg: #ffffff;
 }
 
 .dock-item:hover,
 .dock-item:focus-visible {
-  background: var(--tone);
-  border-color: var(--tone);
-  color: var(--tone-fg);
+  background: color-mix(in srgb, var(--accent) 30%, var(--bg));
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
