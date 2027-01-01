@@ -9,7 +9,8 @@ const LINKS = {
   x: 'https://x.com/imamhasan114192',
   awsCert: 'https://www.credly.com/badges/4cde4985-ccce-4b6d-98ba-39ac95b6b87f/public_url',
   gcpCert: 'https://www.credly.com/badges/b4183821-dc48-41b8-8a97-a191f15ed992/public_url',
-  resume: encodeURI('/Muhammad Imam Hasan Full Stack Developer.pdf'),
+  email: 'mailto:imamhasan0007@gmail.com',
+  resume: '/Muhammad-Imam-Hasan-Resume.pdf',
 }
 
 // Profile photo in /public (512px square, head and shoulders). Set to null to show a placeholder person.
@@ -21,21 +22,25 @@ const WORK = [
     title: 'Senior Software Engineer',
     period: 'Jun 2021 - Present',
     roles: [
-      { title: 'Senior Software Engineer', period: 'Jan 2025 - Present' },
       { title: 'Software Engineer', period: 'Jul 2023 - Dec 2024' },
       { title: 'Associate Software Engineer', period: 'Oct 2021 - Jun 2023' },
       { title: 'Software Engineer Trainee', period: 'Jun 2021 - Sep 2021' },
     ],
     highlights: [
-      <>Building a fully serverless <strong>payment processing system</strong> with Lambda, Step Functions, API Gateway and DynamoDB, with idempotent operations and distributed locking.</>,
-      <>Implemented a Saga-based rollback workflow in a Go serverless system, eliminating <strong>100% of stale ticket reservations</strong>.</>,
-      <>Scoped EventBridge rules to trigger only relevant Lambdas: <strong>9x fewer function invocations</strong>.</>,
-      <>Redesigned a DynamoDB schema around streams, making data fetching <strong>5x faster</strong>.</>,
-      <>Built a Next.js streaming platform for a Norwegian film festival: <strong>60,000+ hours</strong> of video streamed.</>,
-      <>Architecting a Keycloak identity provider for auth across internal applications; mentoring junior engineers and trainees.</>,
+      <>Building a fully serverless <strong>payment processing system</strong> with Lambda, Step Functions, API Gateway and DynamoDB, with idempotent operations, distributed locking and failure-safe payment states.</>,
+      <>Implemented a Saga-based rollback workflow in a Go serverless system, eliminating <strong>100% of stale ticket reservations</strong> and cutting support complaints.</>,
+      <>Scoped EventBridge rules to trigger only relevant Lambdas: <strong>9× fewer function invocations</strong>.</>,
+      <>Redesigned a DynamoDB schema around streams, making data fetching <strong>5× faster</strong>.</>,
+      <>Led a team of <strong>4 backend engineers</strong> building a multi-vendor e-commerce platform with Django.</>,
+      <>Automated syncing of <strong>4,000 trips</strong> across three tables with Python and MongoDB aggregation for a B2B SaaS serving bus companies in Norway.</>,
+      <>Built a Next.js and Django streaming platform for a Norwegian film festival: <strong>60,000+ hours</strong> of video for 1,000+ viewers.</>,
+      <>Cut API response latency <strong>20×</strong> through query optimization and removing over-fetching.</>,
     ],
     footer: 'Dhaka, Bangladesh',
   },
+]
+
+const ACTIVITIES = [
   {
     company: 'Euclid Programming Club',
     title: 'Moderator',
@@ -48,6 +53,25 @@ const WORK = [
   },
 ]
 
+const SKILLS = [
+  { group: 'Languages', items: ['Python', 'Go', 'JavaScript'] },
+  { group: 'Databases', items: ['SQL', 'PostgreSQL', 'NoSQL', 'DynamoDB'] },
+  { group: 'Cloud', items: ['AWS', 'AWS Serverless', 'Docker'] },
+]
+
+// Page sections in order. Headings and the side menu both number from this list.
+const SECTIONS = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'work', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'writing', label: 'Writing' },
+  { id: 'activities', label: 'Extracurricular' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+]
+const sectionIndex = (id) => String(SECTIONS.findIndex((s) => s.id === id) + 1).padStart(2, '0')
+
 const EDUCATION = [
   { school: 'Shahjalal University of Science and Technology', degree: "Bachelor's degree in Mathematics", period: '2016 - 2020' },
   { school: 'Government Science College', degree: 'Higher Secondary Certificate, Science', period: '2012 - 2014' },
@@ -57,8 +81,8 @@ const EDUCATION = [
 const IMPACT = [
   { value: '9×', label: 'fewer Lambda invocations after scoping EventBridge rules' },
   { value: '5×', label: 'faster data fetching from a stream-driven DynamoDB schema' },
+  { value: '20×', label: 'lower API latency from query optimization' },
   { value: '60k+', label: 'hours of festival video streamed on a platform I built' },
-  { value: '0', label: 'stale ticket reservations left after a Saga-based rollback' },
 ]
 
 const PROJECTS = [
@@ -110,6 +134,7 @@ const ICONS = {
   linkedin: ['M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z', 'M2 9h4v12H2z', 'M4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'],
   sun: ['M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z', 'M12 2v2', 'M12 20v2', 'm4.93 4.93 1.41 1.41', 'm17.66 17.66 1.41 1.41', 'M2 12h2', 'M20 12h2', 'm6.34 17.66-1.41 1.41', 'm19.07 4.93-1.41 1.41'],
   moon: ['M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'],
+  mail: ['M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'm22 7-10 5L2 7'],
   arrowUpRight: ['M7 7h10v10', 'M7 17 17 7'],
   arrowRight: ['M5 12h14', 'm12 5 7 7-7 7'],
   chevron: ['m9 18 6-6-6-6'],
@@ -172,7 +197,6 @@ function Photo() {
           <path d="M14 96c2-21 16-33 34-33s32 12 34 33z" />
         </svg>
       )}
-      <span className="lambda-badge" title="Serverless at heart" aria-hidden="true">λ</span>
     </span>
   )
 }
@@ -203,6 +227,41 @@ function LocationPin() {
         <LocalTime />
       </figcaption>
     </figure>
+  )
+}
+
+/* Quick menu beside the content on wide screens; highlights the section in view. */
+function SideNav() {
+  const [active, setActive] = useState(null)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    SECTIONS.forEach(({ id }) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <nav className="side-nav" aria-label="Sections">
+      <ol>
+        {SECTIONS.map(({ id, label }) => (
+          <li key={id}>
+            <a href={`#${id}`} className={active === id ? 'is-active' : undefined} aria-current={active === id ? 'true' : undefined}>
+              <span className="side-index">{sectionIndex(id)}</span>
+              <span className="side-line" aria-hidden="true" />
+              <span className="side-label">{label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   )
 }
 
@@ -268,6 +327,7 @@ function App() {
       <div className="page-land" aria-hidden="true" />
       <div className="page-country" aria-hidden="true" />
       <LocationPin />
+      <SideNav />
 
       <main>
         <div className="map-band" aria-hidden="true" />
@@ -285,6 +345,7 @@ function App() {
                 <span>
                   AWS Certified{' '}
                   <a href={LINKS.awsCert} className="strong-link" {...ext}>Solutions Architect – Associate</a>
+                  <span className="cert-date">May 2024</span>
                 </span>
               </li>
               <li className="status">
@@ -292,8 +353,14 @@ function App() {
                 <span>
                   Google Cloud Certified{' '}
                   <a href={LINKS.gcpCert} className="strong-link" {...ext}>Associate Cloud Engineer</a>
+                  <span className="cert-date">Jul 2026</span>
                 </span>
               </li>
+            </Fade>
+            <Fade as="ul" delay={0.15} className="contact-row" aria-label="Contact">
+              <li><a href={LINKS.email} className="pill pill-lg pill-accent"><Icon name="mail" size={14} />imamhasan0007@gmail.com</a></li>
+              <li><a href={LINKS.linkedin} className="pill pill-lg is-linkedin" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a></li>
+              <li><a href={LINKS.resume} className="pill pill-lg" {...ext}><Icon name="file" size={14} />Résumé</a></li>
             </Fade>
           </div>
           <Fade className="hero-photo">
@@ -304,7 +371,7 @@ function App() {
         </section>
 
         <section id="about" className="stack-4">
-          <SectionHeading index="01" title="About" delay={0.15} />
+          <SectionHeading index={sectionIndex('about')} title="About" delay={0.15} />
           <Fade delay={0.2} className="prose">
             <p>
               I'm a <a href={LINKS.linkedin} className="link-mark" {...ext}>full-stack developer</a> with
@@ -332,31 +399,31 @@ function App() {
           </Fade>
         </section>
 
+        <section id="skills" className="stack-6">
+          <SectionHeading index={sectionIndex('skills')} title="Skills" />
+          <dl className="skills">
+            {SKILLS.map(({ group, items }) => (
+              <div key={group} className="skill-row">
+                <dt>{group}</dt>
+                <dd>
+                  <ul className="flow skill-list">
+                    {items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <section id="work" className="stack-6">
-          <SectionHeading index="02" title="Experience" delay={0.3} />
+          <SectionHeading index={sectionIndex('work')} title="Experience" delay={0.3} />
           <Fade delay={0.35} className="stack-4">
             {WORK.map((job, i) => <WorkItem key={job.company} job={job} defaultOpen={i === 0} />)}
           </Fade>
         </section>
 
-        <section id="education" className="stack-6">
-          <SectionHeading index="03" title="Education" />
-          <div className="stack-4">
-            {EDUCATION.map((e) => (
-              <div key={e.school} className="row">
-                <Monogram text={e.school} />
-                <div className="row-main">
-                  <span className="row-title">{e.school}</span>
-                  <span className="row-sub">{e.degree}</span>
-                </div>
-                <span className="row-date">{e.period}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section id="projects" className="stack-6">
-          <SectionHeading index="04" title="Projects">
+          <SectionHeading index={sectionIndex('projects')} title="Projects">
             Serverless systems and experiments, mostly around payments, events and data.
           </SectionHeading>
           <div className="cards">
@@ -383,7 +450,7 @@ function App() {
         </section>
 
         <section id="writing" className="stack-6">
-          <SectionHeading index="05" title="Writing">
+          <SectionHeading index={sectionIndex('writing')} title="Writing">
             Design patterns, security and what I learn shipping serverless systems.
           </SectionHeading>
           <ol className="timeline">
@@ -405,17 +472,41 @@ function App() {
           </a>
         </section>
 
+        <section id="activities" className="stack-6">
+          <SectionHeading index={sectionIndex('activities')} title="Extracurricular Activities" />
+          <div className="stack-4">
+            {ACTIVITIES.map((item) => <WorkItem key={item.company} job={item} defaultOpen />)}
+          </div>
+        </section>
+
+        <section id="education" className="stack-6">
+          <SectionHeading index={sectionIndex('education')} title="Education" />
+          <div className="stack-4">
+            {EDUCATION.map((e) => (
+              <div key={e.school} className="row">
+                <Monogram text={e.school} />
+                <div className="row-main">
+                  <span className="row-title">{e.school}</span>
+                  <span className="row-sub">{e.degree}</span>
+                </div>
+                <span className="row-date">{e.period}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section id="contact" className="stack-6">
-          <SectionHeading index="06" title="Contact" />
+          <SectionHeading index={sectionIndex('contact')} title="Contact" />
           <div className="signoff">
             <p className="signoff-title">Have a system that needs to scale, or a design to argue about?</p>
             <p className="muted">
               I'm always happy to talk serverless, AWS, system design or mentoring.
-              The fastest way to reach me is a message.
+              Email me, or send a message on LinkedIn.
             </p>
             <div className="signoff-links">
-              <a href={LINKS.linkedin} className="pill pill-lg pill-accent" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a>
-              <a href={LINKS.x} className="pill pill-lg" {...ext}><Icon name="x" size={14} />X</a>
+              <a href={LINKS.email} className="pill pill-lg pill-accent"><Icon name="mail" size={14} />Email</a>
+              <a href={LINKS.linkedin} className="pill pill-lg is-linkedin" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a>
+              <a href={LINKS.x} className="pill pill-lg is-x" {...ext}><Icon name="x" size={14} />X</a>
               <a href={LINKS.hikmah} className="pill pill-lg" {...ext}><Icon name="arrowUpRight" size={14} />Hikmah</a>
               <a href={LINKS.resume} className="pill pill-lg" {...ext}><Icon name="file" size={14} />Résumé</a>
             </div>
@@ -424,23 +515,21 @@ function App() {
 
         <footer className="site-footer">
           <span>© {new Date().getFullYear()} Muhammad Imam Hasan</span>
-          <span>Designed and built in Dhaka with React and Vite</span>
         </footer>
       </main>
 
       <nav className="dock-wrap" aria-label="Site">
         <div className="dock">
           <a href="#hero" className="dock-item" aria-label="Home" title="Home"><Icon name="home" /></a>
-          <a href={LINKS.resume} className="dock-item" aria-label="Resume" title="Resume" {...ext}><Icon name="file" /></a>
-          <a href="#projects" className="dock-item" aria-label="Projects" title="Projects"><Icon name="grid" /></a>
+          <a href="#projects" className="dock-item is-projects" aria-label="Projects" title="Projects"><Icon name="grid" /></a>
           <span className="dock-sep" />
-          <a href={LINKS.github} className="dock-item" aria-label="GitHub" title="GitHub" {...ext}><Icon name="github" /></a>
-          <a href={LINKS.linkedin} className="dock-item" aria-label="LinkedIn" title="LinkedIn" {...ext}><Icon name="linkedin" /></a>
-          <a href={LINKS.x} className="dock-item" aria-label="X" title="X" {...ext}><Icon name="x" /></a>
+          <a href={LINKS.github} className="dock-item is-github" aria-label="GitHub" title="GitHub" {...ext}><Icon name="github" /></a>
+          <a href={LINKS.linkedin} className="dock-item is-linkedin" aria-label="LinkedIn" title="LinkedIn" {...ext}><Icon name="linkedin" /></a>
+          <a href={LINKS.x} className="dock-item is-x" aria-label="X" title="X" {...ext}><Icon name="x" /></a>
           <span className="dock-sep" />
           <button
             type="button"
-            className="dock-item"
+            className="dock-item is-theme"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title="Toggle theme"
