@@ -73,8 +73,8 @@ const SECTIONS = [
 const sectionIndex = (id) => String(SECTIONS.findIndex((s) => s.id === id) + 1).padStart(2, '0')
 
 const EDUCATION = [
-  { school: 'Shahjalal University of Science and Technology', degree: "Bachelor's degree in Mathematics", period: '2016 - 2020' },
-  { school: 'Government Science College', degree: 'Higher Secondary Certificate, Science', period: '2012 - 2014' },
+  { school: 'Shahjalal University of Science and Technology', degree: "Bachelor's degree in Mathematics", period: '2016 - 2020', logo: '/logos/sust.png' },
+  { school: 'Government Science College', degree: 'Higher Secondary Certificate, Science', period: '2012 - 2014', logo: '/logos/gsc.png' },
 ]
 
 // Results from my own work, shown as a strip under About.
@@ -272,7 +272,15 @@ function SideNav() {
   )
 }
 
-function Monogram({ text }) {
+/* An institution's logo when we have one, otherwise its first letter. */
+function Monogram({ text, logo }) {
+  if (logo) {
+    return (
+      <span className="logo logo-img" aria-hidden="true">
+        <img src={logo} alt="" width="40" height="40" loading="lazy" />
+      </span>
+    )
+  }
   return <span className="logo" aria-hidden="true">{text.charAt(0)}</span>
 }
 
@@ -517,7 +525,7 @@ function App() {
           <div className="stack-4">
             {EDUCATION.map((e) => (
               <div key={e.school} className="row">
-                <Monogram text={e.school} />
+                <Monogram text={e.school} logo={e.logo} />
                 <div className="row-main">
                   <span className="row-title">{e.school}</span>
                   <span className="row-sub">{e.degree}</span>
