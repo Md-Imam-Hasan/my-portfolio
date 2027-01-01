@@ -481,9 +481,6 @@ function App() {
 
         <section id="activities" className="stack-6">
           <SectionHeading index={sectionIndex('activities')} title="Extracurricular Activities" />
-          <div className="stack-4">
-            {ACTIVITIES.map((item) => <WorkItem key={item.company} job={item} defaultOpen />)}
-          </div>
           <div className="cp">
             <div className="cp-head">
               <h3>Problem Solving</h3>
@@ -509,6 +506,9 @@ function App() {
               <a href="https://github.com/Md-Imam-Hasan/leetcode-problem-solving" className="link" {...ext}>LeetCode</a>,{' '}
               <a href="https://github.com/Md-Imam-Hasan/CSES-problems" className="link" {...ext}>CSES</a>
             </p>
+          </div>
+          <div className="stack-4">
+            {ACTIVITIES.map((item) => <WorkItem key={item.company} job={item} defaultOpen />)}
           </div>
         </section>
 

@@ -805,7 +805,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: 12px;
+  margin-bottom: 12px;
 }
 
 .cp-head {
