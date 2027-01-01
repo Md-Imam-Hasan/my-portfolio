@@ -711,6 +711,52 @@ section {
   color: var(--fg-subtle);
 }
 
+/* ---------- Skills ---------- */
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-row dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--fg-subtle);
+}
+
+/* skills reuse the project-flow chips, without the arrows */
+.flow.skill-list {
+  gap: 6px 8px;
+  margin: 0;
+}
+
+.flow.skill-list li + li::before {
+  content: none;
+}
+
+.cert-date {
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--fg-subtle);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
 /* ---------- Impact strip ---------- */
 
 .impact {

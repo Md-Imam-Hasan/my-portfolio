@@ -28,12 +28,14 @@ const WORK = [
       { title: 'Software Engineer Trainee', period: 'Jun 2021 - Sep 2021' },
     ],
     highlights: [
-      <>Building a fully serverless <strong>payment processing system</strong> with Lambda, Step Functions, API Gateway and DynamoDB, with idempotent operations and distributed locking.</>,
-      <>Implemented a Saga-based rollback workflow in a Go serverless system, eliminating <strong>100% of stale ticket reservations</strong>.</>,
-      <>Scoped EventBridge rules to trigger only relevant Lambdas: <strong>9x fewer function invocations</strong>.</>,
-      <>Redesigned a DynamoDB schema around streams, making data fetching <strong>5x faster</strong>.</>,
-      <>Built a Next.js streaming platform for a Norwegian film festival: <strong>60,000+ hours</strong> of video streamed.</>,
-      <>Architecting a Keycloak identity provider for auth across internal applications; mentoring junior engineers and trainees.</>,
+      <>Building a fully serverless <strong>payment processing system</strong> with Lambda, Step Functions, API Gateway and DynamoDB, with idempotent operations, distributed locking and failure-safe payment states.</>,
+      <>Implemented a Saga-based rollback workflow in a Go serverless system, eliminating <strong>100% of stale ticket reservations</strong> and cutting support complaints.</>,
+      <>Scoped EventBridge rules to trigger only relevant Lambdas: <strong>9× fewer function invocations</strong>.</>,
+      <>Redesigned a DynamoDB schema around streams, making data fetching <strong>5× faster</strong>.</>,
+      <>Led a team of <strong>4 backend engineers</strong> building a multi-vendor e-commerce platform with Django.</>,
+      <>Automated syncing of <strong>4,000 trips</strong> across three tables with Python and MongoDB aggregation for a B2B SaaS serving bus companies in Norway.</>,
+      <>Built a Next.js and Django streaming platform for a Norwegian film festival: <strong>60,000+ hours</strong> of video for 1,000+ viewers.</>,
+      <>Cut API response latency <strong>20×</strong> through query optimization and removing over-fetching.</>,
     ],
     footer: 'Dhaka, Bangladesh',
   },
@@ -52,9 +54,16 @@ const ACTIVITIES = [
   },
 ]
 
+const SKILLS = [
+  { group: 'Languages', items: ['Python', 'Go', 'JavaScript'] },
+  { group: 'Databases', items: ['SQL', 'PostgreSQL', 'NoSQL', 'DynamoDB'] },
+  { group: 'Cloud', items: ['AWS', 'AWS Serverless', 'Docker'] },
+]
+
 // Page sections in order. Headings and the side menu both number from this list.
 const SECTIONS = [
   { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
   { id: 'work', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'writing', label: 'Writing' },
@@ -73,8 +82,8 @@ const EDUCATION = [
 const IMPACT = [
   { value: '9×', label: 'fewer Lambda invocations after scoping EventBridge rules' },
   { value: '5×', label: 'faster data fetching from a stream-driven DynamoDB schema' },
+  { value: '20×', label: 'lower API latency from query optimization' },
   { value: '60k+', label: 'hours of festival video streamed on a platform I built' },
-  { value: '0', label: 'stale ticket reservations left after a Saga-based rollback' },
 ]
 
 const PROJECTS = [
@@ -337,6 +346,7 @@ function App() {
                 <span>
                   AWS Certified{' '}
                   <a href={LINKS.awsCert} className="strong-link" {...ext}>Solutions Architect – Associate</a>
+                  <span className="cert-date">May 2024</span>
                 </span>
               </li>
               <li className="status">
@@ -344,6 +354,7 @@ function App() {
                 <span>
                   Google Cloud Certified{' '}
                   <a href={LINKS.gcpCert} className="strong-link" {...ext}>Associate Cloud Engineer</a>
+                  <span className="cert-date">Jul 2026</span>
                 </span>
               </li>
             </Fade>
@@ -387,6 +398,22 @@ function App() {
               </li>
             ))}
           </Fade>
+        </section>
+
+        <section id="skills" className="stack-6">
+          <SectionHeading index={sectionIndex('skills')} title="Skills" />
+          <dl className="skills">
+            {SKILLS.map(({ group, items }) => (
+              <div key={group} className="skill-row">
+                <dt>{group}</dt>
+                <dd>
+                  <ul className="flow skill-list">
+                    {items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section id="work" className="stack-6">
