@@ -16,6 +16,9 @@
   --border: #2a241d24;
   --glow-warm: #be936940;
   --glow-cool: #5187ae2e;
+  --brand-linkedin: #0a66c2;
+  --brand-mono: #111111; /* GitHub and X */
+  --brand-green: #1f7a55;
   --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -36,6 +39,9 @@
   --border: #efe9dc21;
   --glow-warm: #be936940;
   --glow-cool: #5187ae38;
+  --brand-linkedin: #3d95e6; /* LinkedIn blue, lifted to read on dark */
+  --brand-mono: #f0f0ee;
+  --brand-green: #4fbf8f;
   color-scheme: dark;
 }
 
@@ -860,11 +866,35 @@ section {
 }
 
 .pill-lg {
+  --tone: var(--accent);
   height: 34px;
   padding: 0 14px;
   gap: 6px;
   border-radius: 999px;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  color: var(--fg);
   font-size: 13px;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.pill-lg:not(.pill-accent) svg {
+  color: var(--tone);
+}
+
+.pill-lg:hover {
+  background: color-mix(in srgb, var(--accent) 28%, var(--bg));
+  border-color: var(--accent);
+  color: var(--fg);
+  transform: translateY(-1px);
+}
+
+.pill-lg.is-linkedin {
+  --tone: var(--brand-linkedin);
+}
+
+.pill-lg.is-x {
+  --tone: var(--brand-mono);
 }
 
 .pill-accent {
@@ -1196,16 +1226,16 @@ section {
 }
 
 .dock-item.is-projects {
-  --tone: #4fbf8f;
+  --tone: var(--brand-green);
 }
 
 .dock-item.is-linkedin {
-  --tone: #3d95e6; /* LinkedIn blue #0a66c2, lifted to read on the dark background */
+  --tone: var(--brand-linkedin);
 }
 
 .dock-item.is-github,
 .dock-item.is-x {
-  --tone: #f0f0ee;
+  --tone: var(--brand-mono);
 }
 
 .dock-item.is-theme {
@@ -1214,19 +1244,6 @@ section {
 
 :root[data-theme='light'] .dock-item.is-theme {
   --tone: var(--accent); /* moon matches Home on the light theme */
-}
-
-:root[data-theme='light'] .dock-item.is-projects {
-  --tone: #1f7a55;
-}
-
-:root[data-theme='light'] .dock-item.is-linkedin {
-  --tone: #0a66c2;
-}
-
-:root[data-theme='light'] .dock-item.is-github,
-:root[data-theme='light'] .dock-item.is-x {
-  --tone: #111111;
 }
 
 .dock-item:hover,

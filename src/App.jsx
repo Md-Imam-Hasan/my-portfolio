@@ -349,7 +349,7 @@ function App() {
             </Fade>
             <Fade as="ul" delay={0.15} className="contact-row" aria-label="Contact">
               <li><a href={LINKS.email} className="pill pill-lg pill-accent"><Icon name="mail" size={14} />imamhasan0007@gmail.com</a></li>
-              <li><a href={LINKS.linkedin} className="pill pill-lg" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a></li>
+              <li><a href={LINKS.linkedin} className="pill pill-lg is-linkedin" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a></li>
               <li><a href={LINKS.resume} className="pill pill-lg" {...ext}><Icon name="file" size={14} />Résumé</a></li>
             </Fade>
           </div>
@@ -479,8 +479,8 @@ function App() {
             </p>
             <div className="signoff-links">
               <a href={LINKS.email} className="pill pill-lg pill-accent"><Icon name="mail" size={14} />Email</a>
-              <a href={LINKS.linkedin} className="pill pill-lg" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a>
-              <a href={LINKS.x} className="pill pill-lg" {...ext}><Icon name="x" size={14} />X</a>
+              <a href={LINKS.linkedin} className="pill pill-lg is-linkedin" {...ext}><Icon name="linkedin" size={14} />LinkedIn</a>
+              <a href={LINKS.x} className="pill pill-lg is-x" {...ext}><Icon name="x" size={14} />X</a>
               <a href={LINKS.hikmah} className="pill pill-lg" {...ext}><Icon name="arrowUpRight" size={14} />Hikmah</a>
               <a href={LINKS.resume} className="pill pill-lg" {...ext}><Icon name="file" size={14} />Résumé</a>
             </div>
