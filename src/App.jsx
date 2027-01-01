@@ -489,7 +489,6 @@ function App() {
 
         <footer className="site-footer">
           <span>© {new Date().getFullYear()} Muhammad Imam Hasan</span>
-          <span>Designed and built in Dhaka with React and Vite</span>
         </footer>
       </main>
 
