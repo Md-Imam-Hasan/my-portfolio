@@ -92,27 +92,28 @@ const CP_PROFILES = [
   { platform: 'CodeChef', handle: 'jexper', solved: '78', best: 'Rating 1668 · 3★', url: 'https://www.codechef.com/users/jexper' },
 ]
 
+const GH = 'https://github.com/Md-Imam-Hasan'
+
 const PROJECTS = [
   {
-    name: 'Payment Service',
-    meta: 'Python · Stripe',
+    name: 'Payment Service on AWS Serverless',
+    meta: 'Go · Terraform · Stripe',
+    description: 'Stripe payment links, processing and webhooks on Go Lambdas, orchestrated with Step Functions and stored in DynamoDB. All infrastructure is Terraform, deployed from GitHub Actions through Terraform Cloud with AWS OIDC.',
     flow: ['API Gateway', 'Lambda', 'Step Functions', 'DynamoDB'],
-    description: 'Serverless payment processing with Stripe integration, Lambda functions and DynamoDB, built around idempotent, failure-safe payment states.',
-    url: LINKS.github,
+    url: `${GH}/serverless-architecture-with-terraform`,
   },
   {
-    name: 'Serverless Architecture',
-    meta: 'Event-driven',
-    flow: ['EventBridge', 'Step Functions', 'Lambda', 'AppConfig'],
-    description: 'Event-driven systems using AWS Step Functions, EventBridge and AppConfig, routing events only to the functions that need them.',
-    url: LINKS.github,
+    name: 'Username Checker',
+    meta: 'Ruby on Rails · PostgreSQL',
+    description: 'Username availability at scale: an in-memory Bloom filter answers most checks without touching the database, and only a "maybe" falls through to PostgreSQL. Includes a batch generator that inserts users 1,000 rows at a time.',
+    flow: ['Request', 'Bloom filter', 'PostgreSQL'],
+    url: `${GH}/username-checker`,
   },
   {
-    name: 'IoT Data Pipeline',
-    meta: 'Real-time',
-    flow: ['IoT Core', 'Lambda', 'DocumentDB'],
-    description: 'Real-time IoT data processing with AWS IoT Core, Lambda and DocumentDB behind a device management portal.',
-    url: LINKS.github,
+    name: 'GNOME Shell Extensions',
+    meta: 'JavaScript · GNOME 45+',
+    description: 'Extensions I use every day: a top-bar system monitor for uptime, CPU, RAM, disk and network, and a searchable clipboard history with categories and optional encrypted persistence.',
+    url: `${GH}/my-gnome-extensions`,
   },
 ]
 
@@ -439,7 +440,7 @@ function App() {
 
         <section id="projects" className="stack-6">
           <SectionHeading index={sectionIndex('projects')} title="Projects">
-            Serverless systems and experiments, mostly around payments, events and data.
+            Side projects on GitHub: serverless payments, fast lookups at scale, and tools for my own desktop.
           </SectionHeading>
           <div className="cards">
             {PROJECTS.map((p) => (
@@ -449,9 +450,11 @@ function App() {
                   <span className="card-arrow"><Icon name="arrowUpRight" size={14} /></span>
                 </div>
                 <p className="card-desc">{p.description}</p>
-                <ol className="flow" aria-label="Architecture">
-                  {p.flow.map((step) => <li key={step}>{step}</li>)}
-                </ol>
+                {p.flow && (
+                  <ol className="flow" aria-label="Architecture">
+                    {p.flow.map((step) => <li key={step}>{step}</li>)}
+                  </ol>
+                )}
                 <div className="card-foot">
                   <span className="fine">{p.meta}</span>
                   <a href={p.url} className="pill" {...ext}><Icon name="github" size={12} />Source</a>
@@ -459,7 +462,7 @@ function App() {
               </article>
             ))}
           </div>
-          <a href={LINKS.github} className="more" {...ext}>
+          <a href={`${GH}?tab=repositories`} className="more" {...ext}>
             All projects on GitHub <Icon name="arrowRight" size={14} />
           </a>
         </section>
