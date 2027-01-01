@@ -1235,6 +1235,28 @@ section {
   }
 }
 
+/* ---------- Wide screens: a wider layout from 1280px ----------
+   The column grows to 52rem so the intro, cards, stats and dividers use the
+   extra room; running text stays near 45rem for comfortable line lengths. */
+
+@media (min-width: 1280px) {
+  main {
+    max-width: 52rem;
+  }
+
+  .prose p,
+  .highlights,
+  .section-sub,
+  .post-desc,
+  .signoff .muted {
+    max-width: 45rem;
+  }
+
+  .side-nav {
+    left: max(24px, calc(50% - 26rem - 200px));
+  }
+}
+
 /* ---------- Floating dock ---------- */
 
 .dock-wrap {
