@@ -607,6 +607,21 @@ section {
   font-weight: 600;
 }
 
+/* logos are full-colour marks drawn on white, so they sit on a white disc
+   in both themes */
+.logo-img {
+  overflow: hidden;
+  padding: 3px;
+  background: #ffffff;
+}
+
+.logo-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 @media (min-width: 640px) {
   .logo {
     width: 40px;
@@ -797,6 +812,99 @@ section {
   font-size: 12px;
   line-height: 1.4;
   color: var(--fg-muted);
+}
+
+/* ---------- Problem solving ---------- */
+
+.cp {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.cp-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cp-head h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.cp-grid {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .cp-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* same surface and whole-card link as the project cards */
+.cp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cp-card:hover {
+  background: var(--surface-raised);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.cp-card:hover .card-arrow {
+  color: var(--accent);
+}
+
+.cp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.cp-platform {
+  font-weight: 600;
+}
+
+.cp-solved {
+  margin-top: 6px;
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
+.cp-solved span {
+  margin-right: 4px;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-best {
+  font-size: 13px;
+  color: var(--fg-soft);
+}
+
+.cp-handle {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.cp-more a {
+  color: var(--fg-soft);
 }
 
 /* ---------- Project cards ---------- */
