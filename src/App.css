@@ -467,6 +467,12 @@ section {
     order: 0;
   }
 
+  /* sit the photo a little above the text's center (the wrapper isn't
+     animated, so this doesn't fight the fade-in transform) */
+  .photo-wrap {
+    transform: translateY(-40px);
+  }
+
   .photo {
     width: 168px;
     height: 168px;
@@ -573,7 +579,7 @@ section {
   }
 
   .map-band {
-    height: calc(var(--pin-y) - 8px);
+    height: calc(var(--pin-y) - 22px);
   }
 }
 
