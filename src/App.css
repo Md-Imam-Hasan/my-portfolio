@@ -370,6 +370,13 @@ section {
   margin-top: 8px;
 }
 
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 .status {
   display: flex;
   align-items: center;
@@ -443,25 +450,6 @@ section {
 
 .photo {
   position: relative;
-}
-
-.lambda-badge {
-  position: absolute;
-  right: 2px;
-  bottom: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 3px solid var(--bg);
-  background: var(--accent);
-  color: var(--accent-fg);
-  font-family: var(--mono);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1;
 }
 
 @media (min-width: 768px) {
@@ -1020,6 +1008,144 @@ section {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--fg-subtle);
+}
+
+/* ---------- Side quick menu ---------- */
+
+.side-nav {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .side-nav {
+    display: block;
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    left: max(24px, calc(50% - 22.5rem - 200px));
+    transform: translateY(-50%);
+  }
+
+  .side-nav ol {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 8px;
+    border-left: 1px solid var(--border);
+  }
+
+  .side-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--fg-subtle);
+    transition: color 0.15s, background-color 0.15s;
+  }
+
+  .side-index {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .side-line {
+    width: 12px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+    transition: width 0.2s, opacity 0.2s;
+  }
+
+  .side-nav a:hover {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
+  }
+
+  .side-nav a.is-active {
+    color: var(--fg);
+  }
+
+  .side-nav a.is-active .side-index,
+  .side-nav a.is-active .side-line {
+    color: var(--accent);
+  }
+
+  .side-nav a.is-active .side-line {
+    width: 24px;
+    opacity: 1;
+  }
+}
+
+/* ---------- Desktop type scale: a little larger from 1024px ---------- */
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 16.5px;
+  }
+
+  main {
+    max-width: 45rem;
+  }
+
+  .section-title {
+    font-size: 23px;
+    line-height: 30px;
+  }
+
+  .hero-lede {
+    font-size: 19.5px;
+    line-height: 30px;
+  }
+
+  .status {
+    font-size: 15px;
+  }
+
+  .row-sub,
+  .roles,
+  .highlights,
+  .post-desc {
+    font-size: 15.5px;
+  }
+
+  .card-head h3,
+  .timeline h3 {
+    font-size: 17px;
+  }
+
+  .card-desc {
+    font-size: 15px;
+  }
+
+  .fine,
+  .row-date,
+  .flow,
+  .pill {
+    font-size: 12.5px;
+  }
+
+  .pill-lg {
+    font-size: 14px;
+  }
+
+  .impact-value {
+    font-size: 32px;
+  }
+
+  .impact-label {
+    font-size: 13.5px;
+  }
+
+  .signoff-title {
+    font-size: 29px;
+  }
+
+  .map-label {
+    font-size: 13px;
+  }
 }
 
 /* ---------- Floating dock ---------- */
