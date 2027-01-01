@@ -1175,10 +1175,14 @@ section {
     0 0 24px -8px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
-/* Each button takes a tone from the photo palette: caramel for page links
-   and the theme switch, steel blue for social links. */
+/* Page links use the site accent; social links use their own brand colors
+   (LinkedIn blue; GitHub and X are monochrome brands, so white on dark and
+   black on light); the theme switch is a warm sun in dark mode and an indigo
+   moon in light mode. --tone colors the icon, tint and border; --tone-fg is
+   the icon color when hover fills the button. */
 .dock-item {
   --tone: var(--accent);
+  --tone-fg: var(--accent-fg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1193,15 +1197,42 @@ section {
   transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
-.dock-item.is-social {
-  --tone: var(--link);
+.dock-item.is-linkedin {
+  --tone: #3d95e6; /* LinkedIn blue #0a66c2, lifted to read on the dark background */
+  --tone-fg: #ffffff;
+}
+
+.dock-item.is-github,
+.dock-item.is-x {
+  --tone: #f0f0ee;
+  --tone-fg: #111111;
+}
+
+.dock-item.is-theme {
+  --tone: #f5b82e; /* sun */
+  --tone-fg: #1c1813;
+}
+
+:root[data-theme='light'] .dock-item.is-linkedin {
+  --tone: #0a66c2;
+}
+
+:root[data-theme='light'] .dock-item.is-github,
+:root[data-theme='light'] .dock-item.is-x {
+  --tone: #111111;
+  --tone-fg: #ffffff;
+}
+
+:root[data-theme='light'] .dock-item.is-theme {
+  --tone: #5b5bd6; /* moon */
+  --tone-fg: #ffffff;
 }
 
 .dock-item:hover,
 .dock-item:focus-visible {
   background: var(--tone);
   border-color: var(--tone);
-  color: var(--bg);
+  color: var(--tone-fg);
   transform: translateY(-2px);
 }
 
