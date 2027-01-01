@@ -1165,32 +1165,43 @@ section {
   align-items: center;
   gap: 6px;
   padding: 6px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 8px 30px -12px rgba(0, 0, 0, 0.35),
+    0 0 24px -8px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* Each button takes a tone from the photo palette: caramel for page links
+   and the theme switch, steel blue for social links. */
 .dock-item {
+  --tone: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--fg-muted);
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  background: color-mix(in srgb, var(--tone) 14%, var(--bg));
+  color: var(--tone);
   cursor: pointer;
   font: inherit;
-  transition: background-color 0.15s, color 0.15s, transform 0.15s;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
-.dock-item:hover {
-  background: var(--surface-raised);
-  color: var(--accent);
+.dock-item.is-social {
+  --tone: var(--link);
+}
+
+.dock-item:hover,
+.dock-item:focus-visible {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: var(--bg);
   transform: translateY(-2px);
 }
 
@@ -1198,7 +1209,7 @@ section {
   width: 1px;
   height: 24px;
   margin: 0 4px;
-  background: var(--border);
+  background: color-mix(in srgb, var(--accent) 30%, var(--border));
 }
 
 @media (max-width: 380px) {

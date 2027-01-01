@@ -499,9 +499,9 @@ function App() {
           <a href={LINKS.resume} className="dock-item" aria-label="Resume" title="Resume" {...ext}><Icon name="file" /></a>
           <a href="#projects" className="dock-item" aria-label="Projects" title="Projects"><Icon name="grid" /></a>
           <span className="dock-sep" />
-          <a href={LINKS.github} className="dock-item" aria-label="GitHub" title="GitHub" {...ext}><Icon name="github" /></a>
-          <a href={LINKS.linkedin} className="dock-item" aria-label="LinkedIn" title="LinkedIn" {...ext}><Icon name="linkedin" /></a>
-          <a href={LINKS.x} className="dock-item" aria-label="X" title="X" {...ext}><Icon name="x" /></a>
+          <a href={LINKS.github} className="dock-item is-social" aria-label="GitHub" title="GitHub" {...ext}><Icon name="github" /></a>
+          <a href={LINKS.linkedin} className="dock-item is-social" aria-label="LinkedIn" title="LinkedIn" {...ext}><Icon name="linkedin" /></a>
+          <a href={LINKS.x} className="dock-item is-social" aria-label="X" title="X" {...ext}><Icon name="x" /></a>
           <span className="dock-sep" />
           <button
             type="button"
