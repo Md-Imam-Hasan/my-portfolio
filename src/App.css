@@ -560,6 +560,11 @@ section {
 }
 
 @media (max-width: 480px) {
+  /* lift the map so the photo can sit higher; Bangladesh stays in view */
+  #root {
+    --land-top: -56px;
+  }
+
   /* not enough room beside the pin: sit the label under it */
   .map-label {
     left: 0;
@@ -568,7 +573,7 @@ section {
   }
 
   .map-band {
-    height: calc(var(--pin-y) + 8px);
+    height: calc(var(--pin-y) - 8px);
   }
 }
 
