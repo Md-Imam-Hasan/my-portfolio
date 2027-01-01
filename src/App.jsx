@@ -22,7 +22,6 @@ const WORK = [
     title: 'Senior Software Engineer',
     period: 'Jun 2021 - Present',
     roles: [
-      { title: 'Senior Software Engineer', period: 'Jan 2025 - Present' },
       { title: 'Software Engineer', period: 'Jul 2023 - Dec 2024' },
       { title: 'Associate Software Engineer', period: 'Oct 2021 - Jun 2023' },
       { title: 'Software Engineer Trainee', period: 'Jun 2021 - Sep 2021' },
