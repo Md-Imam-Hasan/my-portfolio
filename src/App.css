@@ -1197,6 +1197,16 @@ section {
   transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
+.dock-item.is-projects {
+  --tone: #4fbf8f; /* green, distinct from the accent and LinkedIn blue */
+  --tone-fg: #10241a;
+}
+
+:root[data-theme='light'] .dock-item.is-projects {
+  --tone: #1f7a55;
+  --tone-fg: #ffffff;
+}
+
 .dock-item.is-linkedin {
   --tone: #3d95e6; /* LinkedIn blue #0a66c2, lifted to read on the dark background */
   --tone-fg: #ffffff;

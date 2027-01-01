@@ -496,7 +496,7 @@ function App() {
       <nav className="dock-wrap" aria-label="Site">
         <div className="dock">
           <a href="#hero" className="dock-item" aria-label="Home" title="Home"><Icon name="home" /></a>
-          <a href="#projects" className="dock-item" aria-label="Projects" title="Projects"><Icon name="grid" /></a>
+          <a href="#projects" className="dock-item is-projects" aria-label="Projects" title="Projects"><Icon name="grid" /></a>
           <span className="dock-sep" />
           <a href={LINKS.github} className="dock-item is-github" aria-label="GitHub" title="GitHub" {...ext}><Icon name="github" /></a>
           <a href={LINKS.linkedin} className="dock-item is-linkedin" aria-label="LinkedIn" title="LinkedIn" {...ext}><Icon name="linkedin" /></a>
