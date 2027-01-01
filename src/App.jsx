@@ -10,7 +10,7 @@ const LINKS = {
   awsCert: 'https://www.credly.com/badges/4cde4985-ccce-4b6d-98ba-39ac95b6b87f/public_url',
   gcpCert: 'https://www.credly.com/badges/b4183821-dc48-41b8-8a97-a191f15ed992/public_url',
   email: 'mailto:imamhasan0007@gmail.com',
-  resume: encodeURI('/Muhammad Imam Hasan Full Stack Developer.pdf'),
+  resume: '/Muhammad-Imam-Hasan-Resume.pdf',
 }
 
 // Profile photo in /public (512px square, head and shoulders). Set to null to show a placeholder person.
