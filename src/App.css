@@ -1177,8 +1177,8 @@ section {
 
 /* Every circle uses the site accent; only the icon takes a color of its own:
    LinkedIn blue, GitHub and X in their monochrome identity (white on dark,
-   black on light), green for Projects, and a sun/moon color for the theme
-   switch. */
+   black on light), green for Projects, and an amber sun for the theme switch
+   on the dark theme (on the light theme it matches Home's accent). */
 .dock-item {
   --tone: var(--accent);
   display: flex;
@@ -1212,6 +1212,10 @@ section {
   --tone: #f5b82e; /* sun */
 }
 
+:root[data-theme='light'] .dock-item.is-theme {
+  --tone: var(--accent); /* moon matches Home on the light theme */
+}
+
 :root[data-theme='light'] .dock-item.is-projects {
   --tone: #1f7a55;
 }
@@ -1223,10 +1227,6 @@ section {
 :root[data-theme='light'] .dock-item.is-github,
 :root[data-theme='light'] .dock-item.is-x {
   --tone: #111111;
-}
-
-:root[data-theme='light'] .dock-item.is-theme {
-  --tone: #5b5bd6; /* moon */
 }
 
 .dock-item:hover,
